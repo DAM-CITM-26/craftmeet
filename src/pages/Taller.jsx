@@ -1,8 +1,42 @@
+import { useParams, useNavigate } from 'react-router-dom';
+import { useTaller } from '../hooks/useTaller.js';
+import { useMisReservas } from '../hooks/useMisReservas.js';
+import { plazasLibres } from '../utils/plazasLibres.js';
+import { fechaCorta } from '../utils/fechaCorta.js';
+import { Carga } from '../components/Carga.jsx';
+import { Portada } from '../components/Portada.jsx';
+import { EtiquetaPlazas } from '../components/EtiquetaPlazas.jsx';
+
 export default function Taller() {
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const { taller, cargando, error, reintentar } = useTaller(id);
+    const misReservas = useMisReservas();
+
     return (
-        <section className="seccion stack">
-            <h2>Ficha del taller</h2>
-            <p className="card-meta">Aquí irá la ficha (tarjeta S2 · FICHA X TALLER).</p>
-        </section>
+        <Carga cargando={cargando} error={error} onReintentar={reintentar}>
+            {taller && (
+                <article className="stack">
+                    <button type="button" className="btn btn-secundario" onClick={() => navigate(-1)}>
+                        Volver
+                    </button>
+                    <h2>{taller.titulo}</h2>
+                    <Portada taller={taller} />
+                    <div className="row">
+                        <EtiquetaPlazas libres={plazasLibres(taller, misReservas)} />
+                        <span className="tag">{taller.categoria}</span>
+                    </div>
+                    <p>{taller.descripcion}</p>
+                    <p className="card-meta">
+                        {fechaCorta(taller.fecha)} · {taller.hora} · {taller.lugar} · <b>{taller.precio} €</b>
+                    </p>
+                    <div className="row">
+                        <button type="button" className="btn" disabled>Reservar plaza</button>
+                        <button type="button" className="btn btn-secundario" disabled>♡ Guardar</button>
+                    </div>
+                </article>
+            )}
+        </Carga>
     );
 }
+

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { obtenerTalleres } from '../data/api.js';
 
@@ -34,3 +35,5 @@ export function useTalleres() {
 
     return { talleres, cargando, error, reintentar };
 }
+
+
