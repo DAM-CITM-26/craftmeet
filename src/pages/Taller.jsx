@@ -6,12 +6,15 @@ import { fechaCorta } from '../utils/fechaCorta.js';
 import { Carga } from '../components/Carga.jsx';
 import { Portada } from '../components/Portada.jsx';
 import { EtiquetaPlazas } from '../components/EtiquetaPlazas.jsx';
+import { esNoEncontrado } from '../utils/esNoEncontrado.js';
+import NoEncontrada from './NoEncontrado.jsx';
 
 export default function Taller() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { taller, cargando, error, reintentar } = useTaller(id);
     const misReservas = useMisReservas();
+    if (esNoEncontrado(error)) return <NoEncontrada />; 
 
     return (
         <Carga cargando={cargando} error={error} onReintentar={reintentar}>

@@ -38,6 +38,11 @@ TIPOS.map((tipo) => pedir(`${BASE}/?type=${tipo}&has_image=1&limit=9`)), );
 
 export async function obtenerTaller(id) {
     const { data } = await pedir(`${BASE}/${id}`);
+    if (!data) {
+        const error = new Error('No existe');
+        error.status = 404;
+        throw error;
+    }
     return adaptarTaller(data);
 }
 
