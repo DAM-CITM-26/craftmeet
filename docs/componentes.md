@@ -6,14 +6,14 @@
 | ChipsIntereses({ intereses, elegidos })                                  | src/components/ChipsIntereses.jsx      | Molécula  |
 | ListaTalleres({ talleres, misReservas, vacio })                          | src/components/ListaTalleres.jsx       | Organismo |
 | Capas({ estado })                                                        | src/components/Capas.jsx               | Organismo |
-| ParaTi({ estado })                                                       | src/pages/ParaTi.jsx                   | Pantalla  |
-| Taller({ estado, id })                                                   | src/pages/Taller.jsx                   | Pantalla  |
-| Buscar({ estado })                                                       | src/pages/Buscar.jsx                   | Pantalla  |
-| PantallaGuardados({ estado })                                            | src/pages/PantallaGuardados.jsx        | Pantalla  |
+| ParaTi({ talleres, intereses })                                          | src/pages/ParaTi.jsx                   | Pantalla  |
+| Buscar({ talleres, intereses })                                          | src/pages/Buscar.jsx                   | Pantalla  |
+| Taller() (lee el id con useParams)                                       | src/pages/Taller.jsx                   | Pantalla  |
+| Guardados()                                                              | src/pages/Guardados.jsx                | Pantalla  |
 | Vacio({ icono, texto })                                                  | src/components/Vacio.jsx               | Átomo     |
 | Chips({ nombre, opciones, valor })                                       | src/components/Chips.jsx               | Molécula  |
 | NoEncontrado()                                                           | src/pages/NoEncontrado.jsx             | Pantalla  |
-| datos.js(js/datos.js)                                                    | src/data/talleres.js                   | Datos     |
+| datos.js (js/datos.js)                                                   | src/data/api.js                        | Datos     |
 | elegidos (estado.interesesElegidos)                                      | src/hooks/useInteresesElegidos.js      | Estado    |
 | alternarInteres (antes setInteresesElegidos)                             | src/hooks/useINteresesElegidos.js      | Estado    |
 | misReservas (estado.misReservas)                                         | src/hooks/useMisReservas.js            | Estado    |
@@ -22,9 +22,16 @@
 | plazasLibres(taller, misReservas)                                        | src/utils/plazasLibres.js              | Lógica    |
 | buscarTalleres(buscar, (talleres, { texto, categoria, precioMax }))      | src/utils/buscarTalleres.js            | Lógica    |
 | fechaCorta(fecha)                                                        | src/utils/fechaCorta.js                | Lógica    |
-| seccionActual()                                                          | src/utils/seccionActual.js             | Lógica    |
+| seccionActual(pathname)                                                  | src/utils/seccionActual.js             | Lógica    |
 | Navegacion()                                                             | src/components/Navegacion.jsx          | Organismo |
 | Layout()                                                                 | src/components/Layout.jsx              | Plantilla |
-| Buscador                                                                 | src/components/Buscador.jsx            | Molécula  |
-| FiltroPrecio                                                             | src/components/FiltroPrecio.jsx        | Molécula  |
-| Estado                                                                   | src/hooks/useBuscador.jsx              | Estado    |
+| Buscador({ valor, onCambiar })                                           | src/components/Buscador.jsx            | Molécula  |
+| FiltroPrecio({ valor, onCambiar })                                       | src/components/FiltroPrecio.jsx        | Molécula  |
+| texto, categoria y precioMax (estado del buscador)                       | src/hooks/useBuscador.js               | Estado    |
+| Portada({ taller })                                                      | src/components/Portada.jsx             | Átomo     |
+| Carga({ cargando, error, onReintentar, children })                       | src/components/Carga.jsx               | Organismo |
+| quitarHtml(texto)                                                        | src/utils/quitarHtml.js                | Lógica    |
+| datosDeTaller(id)                                                        | src/utils/datosSimulados.js            | Lógica    |
+| esNoEncontrado(error)                                                    | src/utils/esNoEncontrado.js            | Lógica    |
+| talleres, cargando y error (carga de la lista)                           | src/hooks/useTalleres.js               | Estado    |
+| taller, cargando y error (carga de la ficha)                             | src/hooks/useFichaTaller.js            | Estado    |
