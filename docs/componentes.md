@@ -35,3 +35,4 @@
 | esNoEncontrado(error)                                                    | src/utils/esNoEncontrado.js            | Lógica    |
 | talleres, cargando y error (carga de la lista)                           | src/hooks/useTalleres.js               | Estado    |
 | taller, cargando y error (carga de la ficha)                             | src/hooks/useFichaTaller.js            | Estado    |
+| categoriaDeObra(type)                                                    | src/utils/categoriaDeObra.js           | Lógica    |

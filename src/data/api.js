@@ -23,6 +23,7 @@ function adaptarTaller(obra) {
         titulo: obra.title,
         categoria,
         intereses: [categoria],
+        imagen: obra.images?.web?.url ?? null,
         descripcion: quitarHtml(obra.description ?? obra.technique ?? ''),
         ...datosDeTaller(obra.id),
     };
@@ -30,7 +31,7 @@ function adaptarTaller(obra) {
 
 export async function obtenerTalleres() {
     const respuestas = await Promise.all(
-TIPOS.map((tipo) => pedir(`${BASE}/?type=${tipo}&has_image=1&limit=9`)), );
+    TIPOS.map((tipo) => pedir(`${BASE}/?type=${tipo}&has_image=1&limit=9`)), );
     const obras = respuestas.flatMap(({ data }) => data);
     const sinRepetidos = [...new Map(obras.map((obra) => [obra.id, obra])).values()];
     return sinRepetidos.map(adaptarTaller);
