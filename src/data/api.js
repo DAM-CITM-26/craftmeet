@@ -38,7 +38,7 @@ export async function obtenerTalleres() {
 }
 
 export async function obtenerTaller(id) {
-    const { data } = await pedir(`${BASE}/${id}`);
+    const { data } = await pedir(`${BASE}/${id}?indent=1`);    
     if (!data) {
         const error = new Error('No existe');
         error.status = 404;
