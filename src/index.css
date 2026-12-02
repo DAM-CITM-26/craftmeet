@@ -634,3 +634,32 @@ h1, h2, h3 {
 .alcance-s3 {
     border-color: #C4791F;
 }
+
+
+/* ── AÑADIDO POR NOSOTRAS ── (no forma parte de la referencia) */
+
+.icono {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
+.icono img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.icono-hover {
+    display: none;
+}
+
+.pestanas a:hover .icono-normal,
+.pestanas a.activa .icono-normal {
+    display: none;
+}
+
+.pestanas a:hover .icono-hover,
+.pestanas a.activa .icono-hover {
+    display: block;
+}

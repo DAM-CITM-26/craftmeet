@@ -33,7 +33,7 @@ export default function App() {
                         </Carga>
                     }
                 />
-                <Route path="taller/:id" element={<Taller />} />
+                <Route path="taller/:id" element={<Taller talleres={talleres} />} />
                 <Route path="*" element={<NoEncontrada />} />
             </Route>
         </Routes>

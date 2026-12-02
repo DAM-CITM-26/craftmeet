@@ -1,4 +1,4 @@
-
+import { recortar } from '../utils/recortar.js';
 import { Link } from 'react-router-dom';
 import { Portada } from './Portada.jsx';
 import { EtiquetaPlazas } from './EtiquetaPlazas.jsx';
@@ -10,7 +10,7 @@ export function TarjetaTaller({ taller, misReservas }) {
         <Link className="card" to={`/taller/${taller.id}`}>
             <Portada taller={taller} />
             <div className="card-cuerpo">
-                <h3>{taller.titulo}</h3>
+               <h3 title={taller.titulo}>{recortar(taller.titulo, 40)}</h3>
                 <p className="card-meta">
                     {fechaCorta(taller.fecha)} · {taller.hora} · {taller.lugar}
                 </p>

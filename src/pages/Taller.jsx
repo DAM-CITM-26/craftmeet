@@ -9,10 +9,10 @@ import { EtiquetaPlazas } from '../components/EtiquetaPlazas.jsx';
 import { esNoEncontrado } from '../utils/esNoEncontrado.js';
 import NoEncontrada from './NoEncontrado.jsx';
 
-export default function Taller() {
+export default function Taller({ talleres }) {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { taller, cargando, error, reintentar } = useTaller(id);
+    const { taller, cargando, error, reintentar } = useTaller(id, talleres);    
     const misReservas = useMisReservas();
     if (esNoEncontrado(error)) return <NoEncontrada />; 
 
