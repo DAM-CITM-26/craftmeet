@@ -1,6 +1,4 @@
-
 import { Link } from 'react-router-dom';
-
 export default function NoEncontrada() {
     return (
         <section className="seccion stack">
@@ -12,5 +10,3 @@ export default function NoEncontrada() {
         </section>
     );
 }
-
-

@@ -19,4 +19,6 @@ npm run dev
 - src/pages: una pantalla por fichero
 - src/data: datos de ejemplo
 - src/utils: funciones puras
+- src/hooks: useState migrados
+- src/assets: componentes de Figma exportados
 - docs: modelo de datos y componentes de cada pantalla
