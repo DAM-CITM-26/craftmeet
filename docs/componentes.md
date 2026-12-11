@@ -5,7 +5,6 @@
 | TarjetaTaller({ taller, misReservas })                                   | src/components/TarjetaTaller.jsx       | Molécula  |
 | ChipsIntereses({ intereses, elegidos })                                  | src/components/ChipsIntereses.jsx      | Molécula  |
 | ListaTalleres({ talleres, misReservas, vacio })                          | src/components/ListaTalleres.jsx       | Organismo |
-| Capas({ estado })                                                        | src/components/Capas.jsx               | Organismo |
 | ParaTi({ talleres, intereses })                                          | src/pages/ParaTi.jsx                   | Pantalla  |
 | Buscar({ talleres, intereses })                                          | src/pages/Buscar.jsx                   | Pantalla  |
 | Taller() (lee el id con useParams)                                       | src/pages/Taller.jsx                   | Pantalla  |
@@ -36,3 +35,4 @@
 | talleres, cargando y error (carga de la lista)                           | src/hooks/useTalleres.js               | Estado    |
 | taller, cargando y error (carga de la ficha)                             | src/hooks/useFichaTaller.js            | Estado    |
 | categoriaDeObra(type)                                                    | src/utils/categoriaDeObra.js           | Lógica    |
+| Icono({Nombre})                                                          | src/components/Icono.jsx               | Átomo     |

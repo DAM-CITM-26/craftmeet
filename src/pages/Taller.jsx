@@ -7,7 +7,7 @@ import { Carga } from '../components/Carga.jsx';
 import { Portada } from '../components/Portada.jsx';
 import { EtiquetaPlazas } from '../components/EtiquetaPlazas.jsx';
 import { esNoEncontrado } from '../utils/esNoEncontrado.js';
-import NoEncontrada from './NoEncontrado.jsx';
+import NoEncontrada from './NoEncontrada.jsx';
 
 export default function Taller({ talleres }) {
     const { id } = useParams();

@@ -15,30 +15,31 @@ async function pedir(url) {
     return respuesta.json();
 }
 
-function adaptarTaller(obra) {
-    const categoria = categoriaDeObra(obra);
+function adaptarTaller(taller) {
+    const categoria = categoriaDeObra(taller);
 
     return {
-        id: obra.id,
-        titulo: obra.title,
+        id: taller.id,
+        titulo: taller.title,
         categoria,
         intereses: [categoria],
-        imagen: obra.images?.web?.url ?? null,
-        descripcion: quitarHtml(obra.description ?? obra.technique ?? ''),
-        ...datosDeTaller(obra.id),
+        imagen: taller.images?.web?.url ?? null,
+        descripcion: quitarHtml(taller.description ?? taller.technique ?? ''),
+        ...datosDeTaller(taller.id),
     };
 }
 
 export async function obtenerTalleres() {
     const respuestas = await Promise.all(
-    TIPOS.map((tipo) => pedir(`${BASE}/?type=${tipo}&has_image=1&limit=9`)), );
-    const obras = respuestas.flatMap(({ data }) => data);
-    const sinRepetidos = [...new Map(obras.map((obra) => [obra.id, obra])).values()];
+        TIPOS.map((tipo) => pedir(`${BASE}/?type=${tipo}&has_image=1&limit=9`)),
+    );
+    const talleres = respuestas.flatMap(({ data }) => data);
+    const sinRepetidos = [...new Map(talleres.map((taller) => [taller.id, taller])).values()];
     return sinRepetidos.map(adaptarTaller);
 }
 
 export async function obtenerTaller(id) {
-    const { data } = await pedir(`${BASE}/${id}?indent=1`);    
+    const { data } = await pedir(`${BASE}/${id}?indent=1`);
     if (!data) {
         const error = new Error('No existe');
         error.status = 404;
@@ -46,4 +47,3 @@ export async function obtenerTaller(id) {
     }
     return adaptarTaller(data);
 }
-

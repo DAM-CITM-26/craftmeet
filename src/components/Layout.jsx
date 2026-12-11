@@ -5,7 +5,6 @@ import cabecera from '../assets/header.png';
 
 export function Layout() {
     const { pathname } = useLocation();
-
     return (
         <>
             <header
