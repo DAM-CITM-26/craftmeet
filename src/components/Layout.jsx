@@ -2,9 +2,13 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Navegacion } from './Navegacion.jsx';
 import { seccionActual } from '../utils/seccionActual.js';
 import cabecera from '../assets/header.png';
+import { Aviso } from './Aviso.jsx';
+import { useAviso } from '../hooks/useAviso.js';
 
 export function Layout() {
     const { pathname } = useLocation();
+    const { aviso } = useAviso();
+
     return (
         <>
             <header
@@ -22,6 +26,7 @@ export function Layout() {
                 <Outlet />
             </main>
             <Navegacion />
+            <Aviso texto={aviso} />
         </>
     );
 }
