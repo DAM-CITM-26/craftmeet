@@ -6,6 +6,7 @@ import { Layout } from './components/Layout.jsx';
 import { Carga } from './components/Carga.jsx';
 import ParaTi from './pages/ParaTi.jsx';
 import Buscar from './pages/Buscar.jsx';
+import Guardados from './pages/Guardados.jsx';
 import Taller from './pages/Taller.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
 
@@ -30,6 +31,14 @@ export default function App() {
                     element={
                         <Carga {...estadoCarga}>
                             <Buscar talleres={talleres} intereses={intereses} />
+                        </Carga>
+                    }
+                />
+                <Route
+                    path="guardados"
+                    element={
+                        <Carga {...estadoCarga}>
+                            <Guardados talleres={talleres} />
                         </Carga>
                     }
                 />
