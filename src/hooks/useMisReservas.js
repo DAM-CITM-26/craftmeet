@@ -1,12 +1,8 @@
-import { useState } from 'react';
-
-const CLAVE = 'craftmeet-reservas';
+import { useContext } from 'react';
+import { craftmeetContext } from '../context/craftmeetContext.js';
 
 export function useMisReservas() {
-    const [misReservas] = useState(() => {
-        const guardado = localStorage.getItem(CLAVE);
-        return guardado ? JSON.parse(guardado) : [];
-    });
+    const { misReservas } = useContext(craftmeetContext);
 
     return misReservas;
 }
