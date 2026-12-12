@@ -1,5 +1,5 @@
-CRAFTMEET - Modelo de Datos 
-Entidad: Taller
+## CRAFTMEET - Modelo de Datos 
+## Entidad: Taller
 
 | Campo       | Tipo                | Ejemplo                                 |
 |-------------|---------------------|-----------------------------------------|
@@ -16,8 +16,27 @@ Entidad: Taller
 | descripcion | String              | "Tus primeras piezas en el torno..."    |
 
 
-Entidad: Interés
+## Entidad: Interés 
 
 | Tipo                | Ejemplo                                 |
 |---------------------|-----------------------------------------|
 | Array de strings    | [ "Cerámica", "Costura", "Pintura"]     |
+
+
+## Entidad: Guardados (lo que guarda el usuario)
+Una lista con los `id` de los talleres guardados. Un taller no puede aparecer dos veces.
+
+| Campo      | Tipo                              | Ejemplo            |
+|------------|-----------------------------------|--------------------|
+| (la lista) | Array de Number (ids de talleres) | `[137298, 155665]` |
+
+Se guarda en `localStorage` con la clave `craftmeet-guardados` como texto JSON.
+
+## Entidad: Reserva (lo que reserva el usuario)
+
+| Campo    | Tipo   | Ejemplo  |
+|----------|--------|----------|
+| tallerId | Number | `137298` |
+| plazas   | Number | `2`      |
+
+Se guarda en `localStorage` con la clave `craftmeet-reservas` como una lista de reservas.
