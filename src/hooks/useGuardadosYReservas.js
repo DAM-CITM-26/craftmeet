@@ -3,11 +3,15 @@ import { useAlmacenado } from './useAlmacenado.js';
 
 export function useGuardadosYReservas() {
     const [guardados, setGuardados] = useAlmacenado('craftmeet-guardados', []);
-    const [misReservas] = useAlmacenado('craftmeet-reservas', []);
+    const [misReservas, setMisReservas] = useAlmacenado('craftmeet-reservas', []);
 
     const alternarGuardado = (idTaller) => {
         setGuardados((prev) => alternar(prev, idTaller));
     };
 
-    return { guardados, alternarGuardado, misReservas };
+    const reservar = (idTaller, plazas) => {
+        setMisReservas((prev) => [...prev, { tallerId: idTaller, plazas }]);
+    };
+
+    return { guardados, alternarGuardado, misReservas, reservar };
 }
