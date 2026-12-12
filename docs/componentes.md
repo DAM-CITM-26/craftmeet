@@ -36,3 +36,10 @@
 | taller, cargando y error (carga de la ficha)                             | src/hooks/useFichaTaller.js            | Estado    |
 | categoriaDeObra(type)                                                    | src/utils/categoriaDeObra.js           | Lógica    |
 | Icono({Nombre})                                                          | src/components/Icono.jsx               | Átomo     |
+| craftmeetContext                                                         | src/context/craftmeetContext.js        | Estado    |
+| CraftmeetProvider({ children })                                          | src/context/CraftmeetProvider.jsx      | Plantilla |
+| useAlmacenado(clave, valorInicial)                                       | src/hooks/useAlmacenado.js             | Estado    |
+| guardados y reservas (estado compartido)                                 | src/hooks/useGuardadosYReservas.js     | Estado    |
+| useGuardados()                                                           | src/hooks/useGuardados.js              | Estado    |
+| Guardados({ talleres })                                                  | src/pages/Guardados.jsx                | Pantalla  |
+| filtrarGuardados(talleres, guardados)                                    | src/utils/filtrarGuardados.js          | Lógica    |
