@@ -4,5 +4,7 @@ import { craftmeetContext } from '../context/craftmeetContext.js';
 export function useGuardados() {
     const { guardados, alternarGuardado } = useContext(craftmeetContext);
 
-    return { guardados, alternarGuardado };
+    const estaGuardado = (idTaller) => guardados.includes(idTaller);
+
+    return { guardados, alternarGuardado, estaGuardado };
 }

@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import { useGuardados } from '../hooks/useGuardados.js';
 import { useTaller } from '../hooks/useTaller.js';
 import { useMisReservas } from '../hooks/useMisReservas.js';
 import { plazasLibres } from '../utils/plazasLibres.js';
@@ -9,12 +10,15 @@ import { EtiquetaPlazas } from '../components/EtiquetaPlazas.jsx';
 import { esNoEncontrado } from '../utils/esNoEncontrado.js';
 import NoEncontrada from './NoEncontrada.jsx';
 
+
 export default function Taller({ talleres }) {
     const { id } = useParams();
     const navigate = useNavigate();
     const { taller, cargando, error, reintentar } = useTaller(id, talleres);    
     const misReservas = useMisReservas();
+    const { alternarGuardado, estaGuardado } = useGuardados();
     if (esNoEncontrado(error)) return <NoEncontrada />; 
+    
 
     return (
         <Carga cargando={cargando} error={error} onReintentar={reintentar}>
@@ -35,7 +39,10 @@ export default function Taller({ talleres }) {
                     </p>
                     <div className="row">
                         <button type="button" className="btn" disabled>Reservar plaza</button>
-                        <button type="button" className="btn btn-secundario" disabled>♡ Guardar</button>
+                    <button type="button" className="btn btn-secundario" aria-pressed={estaGuardado(taller.id)}
+                    onClick={() => alternarGuardado(taller.id)} >
+                    {estaGuardado(taller.id) ? '♥' : '♡'} Guardar
+                    </button>                    
                     </div>
                 </article>
             )}
