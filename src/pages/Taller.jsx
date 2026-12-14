@@ -2,14 +2,14 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTaller } from '../hooks/useTaller.js';
 import { useMisReservas } from '../hooks/useMisReservas.js';
 import { useGuardados } from '../hooks/useGuardados.js';
-import { usePanelReserva } from '../hooks/usePanelReserva.js'; // NUEVO
+import { usePanelReserva } from '../hooks/usePanelReserva.js'; 
 import { plazasLibres } from '../utils/plazasLibres.js';
 import { fechaCorta } from '../utils/fechaCorta.js';
 import { esNoEncontrado } from '../utils/esNoEncontrado.js';
 import { Carga } from '../components/Carga.jsx';
 import { Portada } from '../components/Portada.jsx';
 import { EtiquetaPlazas } from '../components/EtiquetaPlazas.jsx';
-import { PanelReserva } from '../components/PanelReserva.jsx'; // NUEVO
+import { PanelReserva } from '../components/PanelReserva.jsx';
 import NoEncontrada from './NoEncontrada.jsx';
 
 export default function Taller({ talleres }) {
