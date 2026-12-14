@@ -1,4 +1,5 @@
 import { totalReserva } from '../utils/totalReserva.js';
+import estilos from './PanelReserva.module.css';
 
 export function PanelReserva({
     titulo,
@@ -13,10 +14,10 @@ export function PanelReserva({
 }) {
     return (
         <>
-            <div className="fondo" onClick={onCancelar} aria-hidden="true" />
-            <div className="panel stack" role="dialog" aria-modal="true" aria-labelledby="titulo-reserva">
+            <div className={estilos.fondo} onClick={onCancelar} aria-hidden="true" />
+            <div className={`${estilos.panel} stack`} role="dialog" aria-modal="true" aria-labelledby="titulo-reserva">
                 <h2 id="titulo-reserva">Reservar: {titulo}</h2>
-                <div className="cantidad">
+                <div className={estilos.cantidad}>
                     <span>Plazas</span>
                     <button type="button" aria-label="Quitar una plaza" onClick={onRestar} disabled={!puedeRestar}>
                         −

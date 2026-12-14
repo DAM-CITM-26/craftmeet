@@ -1,29 +1,24 @@
+import estilos from './Portada.module.css';
+
 const EMOJI_CATEGORIA = {
     Cerámica: '🏺',
     Costura: '🧵',
     Pintura: '🎨',
     Joyería: '💍',
     Macramé: '🪢',
-    Papel: '📜'
+    Papel: '📜',
 };
 
-const OTROS = '✨';
-
+const EMOJI_POR_DEFECTO = '✨';
 
 export function Portada({ taller }) {
     return (
-        <div className="portada" style={{ background: 'var(--color-acento)' }} aria-hidden="true">
+        <div className={estilos.portada} aria-hidden="true">
             {taller.imagen ? (
-                <img
-                    src={taller.imagen}
-                    alt=""
-                    loading="lazy"
-                    style={{ width: '100%', aspectRatio: '16 / 9', objectFit: 'cover' }}
-                />
+                <img className={estilos.imagen} src={taller.imagen} alt="" loading="lazy" />
             ) : (
                 EMOJI_CATEGORIA[taller.categoria] ?? EMOJI_POR_DEFECTO
             )}
         </div>
     );
 }
-
