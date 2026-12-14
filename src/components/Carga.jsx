@@ -1,3 +1,4 @@
+
 export function Carga({ cargando, error, onReintentar, children }) {
     if (cargando) {
         return (
@@ -11,7 +12,7 @@ export function Carga({ cargando, error, onReintentar, children }) {
         return (
             <div className="stack" role="alert">
                 <p>No se han podido cargar los talleres.</p>
-                <button type="button" className="boton" onClick={onReintentar}>
+                <button type="button" className="btn" onClick={onReintentar}>
                     Reintentar
                 </button>
             </div>

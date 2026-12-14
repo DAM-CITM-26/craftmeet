@@ -1,4 +1,4 @@
-import './Icono.jsx';
+import estilos from './Icono.module.css';
 import home from '../assets/home.png';
 import homeHover from '../assets/home-hover.png';
 import buscar from '../assets/buscar.png';
@@ -16,9 +16,9 @@ export function Icono({ nombre }) {
     const { normal, hover } = IMAGENES[nombre];
 
     return (
-        <span className="icono" aria-hidden="true">
-            <img className="icono-normal" src={normal} alt="" />
-            <img className="icono-hover" src={hover} alt="" />
+        <span className={estilos.icono} aria-hidden="true">
+            <img className={estilos.normal} src={normal} alt="" />
+            <img className={estilos.hover} src={hover} alt="" />
         </span>
     );
 }

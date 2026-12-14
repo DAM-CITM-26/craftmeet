@@ -1,0 +1,25 @@
+.icono {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
+.icono img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hover {
+    display: none;
+}
+
+a:hover .normal,
+a[aria-current="page"] .normal {
+    display: none;
+}
+
+a:hover .hover,
+a[aria-current="page"] .hover {
+    display: block;
+}
