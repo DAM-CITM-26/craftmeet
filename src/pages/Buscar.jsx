@@ -1,5 +1,3 @@
-
-// src/pages/Buscar.jsx
 import { useBuscador } from '../hooks/useBuscador.js';
 import { useMisReservas } from '../hooks/useMisReservas.js';
 import { buscarTalleres } from '../utils/buscarTalleres.js';
@@ -15,7 +13,8 @@ export default function Buscar({ talleres, intereses }) {
     const resultados = buscarTalleres(talleres, { texto, categoria, precioMax });
 
     return (
-        <section className="seccion stack">
+            <section className="seccion stack">
+            <h2>Buscar talleres</h2>
             <Buscador valor={texto} onCambiar={setTexto} />
             <Chips
                 nombre="Categoría"

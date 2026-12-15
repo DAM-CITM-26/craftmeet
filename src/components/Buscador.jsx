@@ -1,8 +1,10 @@
+import estilos from './Buscador.module.css';
+
 export function Buscador({ valor, onCambiar }) {
     return (
         <input
             type="search"
-            className="buscador"
+            className={estilos.buscador}
             placeholder="🔍 Busca un taller"
             aria-label="Buscar taller"
             value={valor}
